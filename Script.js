@@ -1,59 +1,48 @@
+// Código JavaScript: Regras das Figuras de Linguagem e Figuras de Pensamento
+
+alert("Bem-vindo ao explicador de figuras de linguagem e pensamento!");
+
 // Menu principal
-const menu = "Escolha uma categoria de produtos Melu:\n1 - Batom\n2 - Base\n3 - Sombras\n4 - Blush";
+const menu = `
+Escolha uma figura para aprender:
+1 - Metáfora
+2 - Comparação (Símile)
+3 - Personificação (Fig. de Linguagem)
+4 - Hipérbole
+5 - Ironia (Fig. de Pensamento)
+6 - Antítese (Fig. de Pensamento)
+7 - Metonímia (Fig. de Linguagem)
+8 - Encerrar
+`;
 
-let categoria = parseInt(prompt(menu));
-let produto = 0;
-let preco = 0;
+const escolha = parseInt(prompt(menu));
 
-// Escolha da subcategoria
-switch (categoria) {
+switch (escolha) {
     case 1:
-        produto = parseInt(prompt("Escolha o tipo de Batom:\n1 - Batom Matte (R$ 19.90)\n2 - Batom Cremoso (R$ 21.90)\n3 - Batom Líquido (R$ 24.90)"));
-        switch (produto) {
-            case 1: preco = 19.90; break;
-            case 2: preco = 21.90; break;
-            case 3: preco = 24.90; break;
-            default: alert("Opção inválida de batom!");
-        }
+        alert("Metáfora: Comparação implícita entre dois elementos, sem usar 'como'. Ex: 'Ele é uma fera nos estudos.'");
         break;
-
     case 2:
-        produto = parseInt(prompt("Escolha o tipo de Base:\n1 - Base Líquida (R$ 39.90)\n2 - Base Bastão (R$ 42.90)\n3 - BB Cream (R$ 34.90)"));
-        switch (produto) {
-            case 1: preco = 39.90; break;
-            case 2: preco = 42.90; break;
-            case 3: preco = 34.90; break;
-            default: alert("Opção inválida de base!");
-        }
+        alert("Comparação (Símile): Comparação explícita usando 'como', 'tal qual' ou 'assim como'. Ex: 'Ela é bela como uma flor.'");
         break;
-
     case 3:
-        produto = parseInt(prompt("Escolha a Paleta de Sombras:\n1 - Neutras (R$ 29.90)\n2 - Coloridas (R$ 32.90)\n3 - Glitter (R$ 35.90)"));
-        switch (produto) {
-            case 1: preco = 29.90; break;
-            case 2: preco = 32.90; break;
-            case 3: preco = 35.90; break;
-            default: alert("Opção inválida de sombras!");
-        }
+        alert("Personificação: Atribui características humanas a seres inanimados ou animais. Ex: 'O vento sussurrou segredos na noite.'");
         break;
-
     case 4:
-        produto = parseInt(prompt("Escolha o tipo de Blush:\n1 - Compacto (R$ 24.90)\n2 - Cremoso (R$ 27.90)\n3 - Líquido (R$ 29.90)"));
-        switch (produto) {
-            case 1: preco = 24.90; break;
-            case 2: preco = 27.90; break;
-            case 3: preco = 29.90; break;
-            default: alert("Opção inválida de blush!");
-        }
+        alert("Hipérbole: Exagero intencional para enfatizar uma ideia. Ex: 'Estou morrendo de fome!'");
         break;
-
+    case 5:
+        alert("Ironia: Dizer o contrário do que se quer realmente expressar, geralmente de forma crítica ou humorística. Ex: 'Que ótimo! Mais trabalho para hoje…'");
+        break;
+    case 6:
+        alert("Antítese: Aproximação de ideias opostas para criar contraste. Ex: 'O amor é fogo que arde sem se ver; é ferida que dói e não se sente.'");
+        break;
+    case 7:
+        alert("Metonímia: Substituição de uma palavra por outra com que tenha relação de contiguidade. Ex: 'Vou ler Machado de Assis' (em vez de 'obras de Machado de Assis').");
+        break;
+    case 8:
+        alert("Encerrando o explicador. Até mais!");
+        break;
     default:
-        alert("Categoria inválida! Recarregue a página e tente novamente.");
-}
-
-// Se houver preço válido, pede quantidade e calcula
-if (preco > 0) {
-    let quantidade = parseInt(prompt("Quantas unidades você deseja?"));
-    let total = parseFloat(preco * quantidade);
-    alert("Você comprou " + quantidade + " unidade(s). Valor total: R$ " + total.toFixed(2));
+        alert("Opção inválida! Por favor, escolha um número entre 1 e 8.");
+        break;
 }
